@@ -1,37 +1,39 @@
-# SDN-Based Topology Change Detection System
+# SDN-Based Topology Change Detection
 
-**Course:** UE24CS252B — Computer Networks
-**Project:** SDN Topology Change Detector
-**Controller:** POX | **OpenFlow:** 1.0 | **Emulator:** Mininet
-
----
-
-##  Student Details
-
-* **Name:** Meda Sahasra Siri
-* **SRN:** PES1UG24CS267
+**Course:** UE24CS252B — Computer Networks  
+**Project Title:** Topology Change Detection using SDN  
+**Controller:** POX  
+**Protocol:** OpenFlow 1.0  
+**Emulator:** Mininet  
 
 ---
 
-##  Problem Statement
+## Student Information
 
-In traditional networks, detecting topology changes such as link failures or port status updates is difficult due to distributed control. Software Defined Networking (SDN) centralizes control, allowing dynamic detection and handling of topology changes using a controller.
-
-**Goal:** Detect topology changes (link/port events) in real-time and update network behavior accordingly.
-
----
-
-##  Objectives
-
-* Detect topology changes dynamically
-* Monitor switch and port events using OpenFlow
-* Implement match-action flow rules
-* Handle PacketIn events
-* Demonstrate SDN behavior using Mininet
+- **Name:** Meda Sahasra Siri  
+- **SRN:** PES1UG24CS267  
 
 ---
 
-##  Network Topology
+## Problem Overview
+
+In traditional networking systems, detecting topology changes such as link failures or port updates is not straightforward due to distributed control. Software Defined Networking (SDN) addresses this limitation by introducing a centralized controller that can monitor and manage the network efficiently.
+
+**Objective:** To design a system that detects topology changes (link/port events) in real time and updates network behavior accordingly.
+
+---
+
+## Project Objectives
+
+- Dynamically identify topology changes  
+- Monitor switch and port events using OpenFlow  
+- Implement match-action based flow rules  
+- Handle PacketIn events efficiently  
+- Demonstrate functionality using Mininet  
+
+---
+
+## Network Topology
 
 ```
 h1 --- s1 --- s2 --- h3
@@ -39,24 +41,27 @@ h1 --- s1 --- s2 --- h3
        h2
 ```
 
-* Hosts: h1, h2, h3
-* Switches: s1, s2
-* Controller: POX
+- Hosts: h1, h2, h3  
+- Switches: s1, s2  
+- Controller: POX  
 
 ---
 
-##  SDN / OpenFlow Design
+## SDN / OpenFlow Design
 
 ### Controller Logic
 
-* Switch connects → Controller logs connection
-* PacketIn event → Flood packet + install flow rule
-* Known flows → Forward using installed rule
-* PortStatus event → Detect topology change
+- When a switch connects, the controller logs the connection  
+- On receiving a PacketIn event:
+  - Packet is initially flooded  
+  - A flow rule is installed in the switch  
+- For known flows:
+  - Packets are forwarded based on installed rules  
+- PortStatus events are used to detect topology changes  
 
 ---
 
-##  File Structure
+## Project Structure
 
 ```
 SDN-Topology-Change-Detector/
@@ -75,7 +80,7 @@ SDN-Topology-Change-Detector/
 
 ---
 
-##  Setup & Execution
+## Setup and Execution
 
 ### Step 1 — Install Mininet
 
@@ -95,7 +100,7 @@ cd ~/pox
 
 ---
 
-### Step 3 — Run Mininet Topology
+### Step 3 — Run Custom Topology
 
 ```bash
 sudo mn --custom topology/mytopo.py --topo mytopo --controller=remote
@@ -103,7 +108,7 @@ sudo mn --custom topology/mytopo.py --topo mytopo --controller=remote
 
 ---
 
-## 🧪 Testing Commands
+## Testing Commands
 
 ```
 pingall
@@ -115,67 +120,52 @@ h1 iperf -c h3 -t 20
 
 ---
 
-## 📸 Proof of Execution
+## Proof of Execution
 
-### 🔹 Connectivity Test (pingall)
+### Connectivity Test
+- Verified using `pingall` with zero packet loss  
 
-![Ping](screenshots/pingall.png)
+### Throughput Test
+- Measured using `iperf`  
 
----
+### Flow Table
+- OpenFlow rules observed in switch flow tables  
 
-### 🔹 Throughput Test (iperf)
+### Controller Logs
+- Shows PacketIn handling and flow installation  
 
-![Iperf](screenshots/iperf.png)
-
----
-
-### 🔹 Flow Table (OpenFlow Rules)
-
-![Flow Table](screenshots/flow_table.png)
-
----
-
-### 🔹 Controller Logs (Packet Handling)
-
-![Logs](screenshots/controller_logs.png)
+### Topology Change Detection
+- Port status changes successfully detected  
 
 ---
 
-### 🔹 Topology Change Detection
+## Performance Analysis
 
-![Topology](screenshots/topology_change.png)
-
----
-
-##  Performance Analysis
-
-* Latency verified using pingall (0% packet loss)
-* Throughput measured using iperf
-* Flow rules dynamically installed in switch
-* Controller reduces load after rule installation
+- Stable connectivity with no packet loss  
+- Throughput evaluated using iperf  
+- Flow rules reduce controller workload after installation  
+- Efficient detection and handling of topology changes  
 
 ---
 
-##  Key Concepts Demonstrated
+## Key Concepts Demonstrated
 
-* OpenFlow controller–switch interaction
-* PacketIn event handling
-* Flow rule installation (match-action)
-* PortStatus event for topology change detection
-* Dynamic SDN behavior
-
----
-
-##  Conclusion
-
-The system successfully demonstrates real-time topology change detection using OpenFlow PortStatus events. The controller dynamically updates network behavior, showcasing the flexibility and centralized control of SDN.
+- Controller–switch communication in SDN  
+- Handling PacketIn events  
+- Flow rule installation using match-action paradigm  
+- Detecting topology changes using PortStatus events  
+- Dynamic network behavior in SDN  
 
 ---
 
-##  References
+## Conclusion
 
-Mininet Documentation
-POX Controller Documentation
-OpenFlow Specification
+The project successfully demonstrates real-time topology change detection using OpenFlow PortStatus events. The centralized SDN controller adapts to network changes dynamically, highlighting the flexibility and efficiency of SDN.
 
 ---
+
+## References
+
+- Mininet Documentation  
+- POX Controller Documentation  
+- OpenFlow Specification  
