@@ -148,6 +148,38 @@ h1 iperf -c h3 -t 20
 
 ---
 
+## Proof of Execution
+
+### Controller Logs (Switch Connection & Packet Events)
+
+![Controller Logs](screenshots/controller_logs.png)
+
+---
+
+### Flow Table (OpenFlow Rules in Switch)
+
+![Flow Table](screenshots/flow_table.png)
+
+---
+
+### Throughput Test (iperf Result)
+
+![Iperf Output](screenshots/iperf.png)
+
+---
+
+### Connectivity Test (pingall)
+
+![Ping Test](screenshots/pingall.png)
+
+---
+
+### Topology Change Detection
+
+![Topology Change](screenshots/topology_change.png)
+
+---
+
 ## Key Concepts Demonstrated
 
 - Controller–switch communication in SDN  
